@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Quiz - IT361 Module 10</title>
+    <style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --success-color: #2a9d8f;
+            --error-color: #e63946;
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #2b2d42;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { margin: 0; font-size: 26px; }
+        p.subtitle { margin: 10px 0 0 0; opacity: 0.9; font-size: 16px; }
+
+        .quiz-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+
+        .quiz-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .question {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1d3557;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid #e5e5e5;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option-label:hover {
+            background-color: #f1faee;
+            border-color: var(--secondary-color);
+        }
+
+        .option-label input {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        /* Result Styles */
+        .correct {
+            background-color: #d8f3dc !important;
+            border-color: var(--success-color) !important;
+            color: #1b4332;
+        }
+
+        .incorrect {
+            background-color: #ffe5ec !important;
+            border-color: var(--error-color) !important;
+            color: #601a24;
+        }
+
+        button.submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: background 0.2s;
+        }
+
+        button.submit-btn:hover {
+            background-color: #0096c7;
+        }
+
+        #result-box {
+            display: none;
+            text-align: center;
+            background-color: #e8f5e9;
+            border: 2px solid var(--success-color);
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Comprehensive Quiz: Module 10 (Introduction to PHP)</h1>
+        [span_0](start_span)<p class="subtitle">Saudi Electronic University - Web Technologies IT361[span_0](end_span)</p>
+    </header>
+
+    <form id="quiz-form">
+        <div class="quiz-card" data-correct="A">
+            [span_1](start_span)<div class="question">Q1: What does an HTTP transaction basically consist of?[span_1](end_span)</div>
+            <div class="options">
+                [span_2](start_span)<label class="option-label"><input type="radio" name="q1" value="A"> A request command from the client, and a response result from the server[span_2](end_span)</label>
+                <label class="option-label"><input type="radio" name="q1" value="B"> Two databases directly connected to each other without a server</label>
+                <label class="option-label"><input type="radio" name="q1" value="C"> A static text file stored locally on the client machine with no network connection</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="C">
+            [span_3](start_span)<div class="question">Q2: In a Multitier Application Architecture, which tier is responsible for maintaining the application's data?[span_3](end_span)</div>
+            <div class="options">
+                [span_4](start_span)<label class="option-label"><input type="radio" name="q2" value="A"> Top tier or client tier[span_4](end_span)</label>
+                [span_5](start_span)[span_6](start_span)<label class="option-label"><input type="radio" name="q2" value="B"> Middle tier or business logic tier[span_5](end_span)[span_6](end_span)</label>
+                [span_7](start_span)[span_8](start_span)<label class="option-label"><input type="radio" name="q2" value="C"> Bottom tier or data/information tier[span_7](end_span)[span_8](end_span)</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="B">
+            [span_9](start_span)[span_10](start_span)[span_11](start_span)<div class="question">Q3: What is the primary role of "Apache" software inside the XAMPP stack?[span_9](end_span)[span_10](end_span)[span_11](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q3" value="A"> It operates purely as a database management server</label>
+                [span_12](start_span)[span_13](start_span)<label class="option-label"><input type="radio" name="q3" value="B"> It operates as a web server software to handle client browser requests[span_12](end_span)[span_13](end_span)</label>
+                <label class="option-label"><input type="radio" name="q3" value="C"> It compiles C++ code to optimize web infrastructure performance</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="A">
+            [span_14](start_span)<div class="question">Q4: How does a script block written in PHP start and end?[span_14](end_span)</div>
+            <div class="options">
+                [span_15](start_span)<label class="option-label"><input type="radio" name="q4" value="A"> Starts with &lt;?php and ends with ?&gt;[span_15](end_span)</label>
+                <label class="option-label"><input type="radio" name="q4" value="B"> Starts with &lt;script&gt; and ends with &lt;/script&gt;</label>
+                <label class="option-label"><input type="radio" name="q4" value="C"> Starts with &lt;?xml&gt; and ends with &lt;/?&gt;</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="C">
+            [span_16](start_span)<div class="question">Q5: What happens if you declare two variables named $Name and $name in a PHP script?[span_16](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q5" value="A"> They are combined automatically because PHP considers them the same variable</label>
+                <label class="option-label"><input type="radio" name="q5" value="B"> The script will immediately throw a critical Syntax Error</label>
+                [span_17](start_span)<label class="option-label"><input type="radio" name="q5" value="C"> They are treated as two distinct variables because variable names in PHP are case-sensitive[span_17](end_span)</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="B">
+            [span_18](start_span)<div class="question">Q6: What does it mean that PHP variables are "loosely typed"?[span_18](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q6" value="A"> You must explicitly declare the data type before using any variable</label>
+                [span_19](start_span)<label class="option-label"><input type="radio" name="q6" value="B"> They can contain different data types (e.g., integers, doubles, strings) at different times[span_19](end_span)</label>
+                <label class="option-label"><input type="radio" name="q6" value="C"> They cannot support storing long text sequences or strings</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="A">
+            [span_20](start_span)<div class="question">Q7: Which operator is used in PHP to perform Exponentiation (raising to a power)?[span_20](end_span)</div>
+            <div class="options">
+                [span_21](start_span)<label class="option-label"><input type="radio" name="q7" value="A"> The ** operator[span_21](end_span)</label>
+                <label class="option-label"><input type="radio" name="q7" value="B"> The ^ operator</label>
+                [span_22](start_span)<label class="option-label"><input type="radio" name="q7" value="C"> The % operator[span_22](end_span)</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="B">
+            [span_23](start_span)<div class="question">Q8: Which function is used to instantiate or create an array in PHP?[span_23](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q8" value="A"> create_array()</label>
+                [span_24](start_span)<label class="option-label"><input type="radio" name="q8" value="B"> array()[span_24](end_span)</label>
+                <label class="option-label"><input type="radio" name="q8" value="C"> list()</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="C">
+            [span_25](start_span)<div class="question">Q9: What value does the strcmp($string1, $string2) function return if the two strings are exactly equal?[span_25](end_span)</div>
+            <div class="options">
+                <label class="option-label"><input type="radio" name="q9" value="A"> It returns boolean true</label>
+                [span_26](start_span)<label class="option-label"><input type="radio" name="q9" value="B"> It returns a value greater than 0[span_26](end_span)</label>
+                [span_27](start_span)<label class="option-label"><input type="radio" name="q9" value="C"> It returns the integer value 0[span_27](end_span)</label>
+            </div>
+        </div>
+
+        <div class="quiz-card" data-correct="A">
+            [span_28](start_span)<div class="question">Q10: In Regular Expressions, what does the modifier "i" represent at the end of a pattern like "/w3schools/i"?[span_28](end_span)</div>
+            <div class="options">
+                [span_29](start_span)<label class="option-label"><input type="radio" name="q10" value="A"> A modifier that makes the search case-insensitive[span_29](end_span)</label>
+                <label class="option-label"><input type="radio" name="q10" value="B"> A marker specifying the beginning of a matching substring</label>
+                <label class="option-label"><input type="radio" name="q10" value="C"> An abbreviation for Index used to speed up text operations</label>
+            </div>
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">Submit Answers & View Result</button>
+    </form>
+
+    <div id="result-box"></div>
+</div>
+
+<script>
+    function checkAnswers() {
+        const form = document.getElementById('quiz-form');
+        const cards = document.querySelectorAll('.quiz-card');
+        let score = 0;
+        const totalQuestions = cards.length;
+
+        cards.forEach((card, index) => {
+            const correctAnswer = card.getAttribute('data-correct');
+            const qName = `q${index + 1}`;
+            const selectedOption = form.querySelector(`input[name="${qName}"]:checked`);
+            
+            const labels = card.querySelectorAll('.option-label');
+            labels.forEach(label => {
+                label.classList.remove('correct', 'incorrect');
+            });
+
+            if (selectedOption) {
+                if (selectedOption.value === correctAnswer) {
+                    score++;
+                    selectedOption.parentElement.classList.add('correct');
+                } else {
+                    selectedOption.parentElement.classList.add('incorrect');
+                    labels.forEach(label => {
+                        if(label.querySelector('input').value === correctAnswer) {
+                            label.classList.add('correct');
+                        }
+                    });
+                }
+            } else {
+                labels.forEach(label => {
+                    if(label.querySelector('input').value === correctAnswer) {
+                        label.classList.add('correct');
+                    }
+                });
+            }
+        });
+
+        const resultBox = document.getElementById('result-box');
+        const percentage = Math.round((score / totalQuestions) * 100);
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `Your Score: ${score} out of ${totalQuestions} (${percentage}%) <br>` + 
+                              (percentage >= 60 ? "Great job! You passed the quiz successfully 🎉" : "You need to review the module again 📚");
+        
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
